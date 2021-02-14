@@ -1,1 +1,1 @@
-Welcome to the allennlp_src wiki!
+- [config template](https://github.com/ujiuji1259/allennlp_src/wiki/config-template)
