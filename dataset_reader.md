@@ -1,7 +1,8 @@
 # dataset readerのconfigテンプレ
 
 ## 基本
-`type`と`token_indexers`、`tokenizer`を指定
+`type`と`token_indexers`、`tokenizer`を指定  
+各々の引数は、各関数の引数と一致しているので、（分からない|他の機能を知りたい）場合は[code](https://github.com/allenai/allennlp)を確認
 
 ## type
 色々あるので、各自使いたいやつを使う
@@ -47,15 +48,45 @@ NER用（word単位でindexerに渡して、indexerのなかでsubwordに分割�
 ```
 
 * transformer (日本語モデルでエラー出る時)  
-special tokenの確認？でdummy tokenを入れるとき`a`とか`b`とかがvocabにないとエラー吐くので  
+special tokenの確認？で`a`とか`b`とかがvocabにないとエラー吐くので  
 その時用   
 ```
 "type": "japanese_pretrained_transformer_mismatched",
 "model_name": "bert-base-uncased"
 ```
 
-## NER
-`iob_reader`は自作なのでsrcをincludeしてください（`allennlp train --include-package src`）
+## tokenizer
+基本的にはclassification用  
+NERはIOB形式で渡すことがほとんどで、すでにtokenizeされてるので指定の必要なし 
+
+* spacy
+```
+"type": "spacy"
+```
+
+* white space  
+空白で区切るだけのtokenizer  
+日本語のtokenizer作るのが面倒な場合、学習データはtokenize済の空白区切りにしておいて、tokenizerはこれを指定するのが楽でいいかもしれない
+```
+"type": "whitespace"
+```
+
+* mecab  
+このrepositoryにあるmecab tokenizer  
+辞書のパスを指定しない場合`mecab = MeCab.Tagger('-Owakati')`と同じ挙動をする  
+`dic_path`は`-d`、`user_dic_path`は`-u`でmecabに渡される
+```
+"type": "mecab"
+"dic_path": "/path/to/dictionary/system_dictionary",
+"user_dic_path": "/path/to/user_dictionary"
+```
+
+## template for several tasks
+token_indexersは、modelのtext_field_embedderと名前を合わせることで、複数指定可能  
+指定されたindexerに対応するembeddingは、concatされてmodelに渡される（たぶん）
+
+### NER
+`iob_reader`は自作なのでsrcをincludeしてください（`--include-package src`）
 ```
 {
     "dataset_reader": {
@@ -71,7 +102,7 @@ special tokenの確認？でdummy tokenを入れるとき`a`とか`b`とかがvo
 ```
 
 ## classification
-`mecab`は自作なのでsrcをincludeしてください（`allennlp train --include-package src`）
+`mecab`は自作なのでsrcをincludeしてください（`--include-package src`）
 ```
 {
     "dataset_reader": {
