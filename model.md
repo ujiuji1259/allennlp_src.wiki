@@ -13,6 +13,8 @@
 * TokenEmbedders
 * Seq2SecEncoders
 * Seq2VecEncoders  
+* Initializer
+* Regularizer
 などなど
 
 各々の引数は、各関数の引数と一致しているので、（分からない|他の機能を知りたい）場合は[code](https://github.com/allenai/allennlp)を確認  
@@ -184,4 +186,11 @@ pretrained modelのpoolerを使って[CLS]をとってくる
 ```
 "type": "bert_pooler",
 "pretrained_model": "bert-base-uncased"
+```
+
+### Initializer/Regularizer
+```
+"regexes": {
+    ["name_of_parameters", "type"]
+}
 ```
