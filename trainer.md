@@ -1,1 +1,3 @@
-faef
+# trainerのconfigテンプレ
+
+## 基本  
