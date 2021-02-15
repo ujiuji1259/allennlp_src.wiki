@@ -101,7 +101,7 @@ token_indexersは、modelのtext_field_embedderと名前を合わせることで
 }
 ```
 
-## classification
+### classification
 `mecab`は自作なのでsrcをincludeしてください（`--include-package src`）
 ```
 {
