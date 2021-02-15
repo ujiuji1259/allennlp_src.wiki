@@ -3,7 +3,9 @@
 名前がついてるmodel, taskなら1はいらない
 1. (dataset_reader, modelを書く)
 2. configを書く
-3. `allennlp train`を実行する
+3. `allennlp train`につっこむ
+
+* `-f`: outputを上書き
 
 ## 評価
 学習でできたarchive fileを`allennlp evaluate`に突っ込むだけ
