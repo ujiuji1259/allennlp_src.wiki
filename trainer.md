@@ -1,6 +1,9 @@
-# trainerのconfigテンプレ
+# trainer/data_loaderのconfigテンプレ
 
-## 基本  
+## data loader
+
+## trainer
+### 基本  
 下のパラメータを指定できる
 * optimizer
 * patience (Number of epochs to be patient before early stopping)
@@ -12,7 +15,7 @@
 * learning_rate_scheduler
 * callbacks
 
-## optimizer
+### optimizer
 
 ```
 "type": "adam"
@@ -21,7 +24,7 @@
 ]
 ```
 
-## learning rate scheduler
+### learning rate scheduler
 ```
 "type": "linear_with_warmup",
 "warmup_steps": 100
