@@ -6,12 +6,24 @@
 3. `allennlp train`につっこむ
 
 * `-f`: outputを上書き
+* `-s`: output先のディレクトリ
+* `--include-package`: 自作のモジュールのパス
 
 ## 評価
 学習でできたarchive fileを`allennlp evaluate`に突っ込むだけ
 
+* `--archive_file`: train済みのモデルのパス
+* `input_file`: そのまま入力．入力データのパス
+* `--output-file`: outputのパス
+
 ## 推論
 学習でできたarchive fileを`allennlp predict`に突っ込むだけ
+
+* `archive_file`: そのまま入力．train済みのモデルのパス
+* `input_file`: そのまま入力．入力データのパス
+* `--output-file`: outputのパス
+* `--predictor`: モデルに対応するpredictor 大体用意されてるやつで大丈夫（`text_classifier`，`sentence_tagger`）
+* `--predictor-args`: predicterの引数をjson形式で
 
 ## serve
 学習でできたarchive fileを`allennlp serve`に突っ込むだけ
