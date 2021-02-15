@@ -4,7 +4,7 @@
 下のパラメータを指定できる
 * optimizer
 * patience (Number of epochs to be patient before early stopping)
-* validation_metric ("+" or "-"/ "accuracy,loss")
+* validation_metric ("+" or "-"/ "accuracy,loss", "+"とかは大小どっちが良い値を示すか)
 * num_epochs
 * cuda_device (-1 == cpu)
 * grad_norm (最大この値になるようにgradientをrescale)
