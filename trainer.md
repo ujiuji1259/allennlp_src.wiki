@@ -1,6 +1,20 @@
 # trainer/data_loaderのconfigテンプレ
 
 ## data loader
+普通にすればしたのでいい
+```
+"batch_size": 8,
+"shuffle": true
+```
+
+sortとかしたい場合は
+```
+"batch_samplers": {
+    "type": "bucket",
+    "sorting_keys": List[field name],
+    "batch_size": 16
+}
+```
 
 ## trainer
 ### 基本  
